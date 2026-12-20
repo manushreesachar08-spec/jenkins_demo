@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'GitHub Repository Connected'
@@ -10,13 +11,14 @@ pipeline {
 
         stage('Build') {
             steps {
-                bat 'python --version'
+                echo 'Python Build Started'
+                bat '"C:\\Users\\MANUSHREE S\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" --version'
             }
         }
 
         stage('Execute') {
             steps {
-                bat 'python main.py'
+                bat '"C:\\Users\\MANUSHREE S\\AppData\\Local\\Programs\\Python\\Python312\\python.exe" main.py'
             }
         }
 
